@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Démarrage Serveur Minecraft</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #2E3440;
+            color: #D8DEE9;
+        }
+        .container {
+            background-color: #3B4252;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+        h1 {
+            color: #88C0D0;
+            margin-bottom: 20px;
+        }
+        button {
+            background-color: #5E81AC;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            width: 100%;
+            margin: 10px 0;
+        }
+        button:hover {
+            background-color: #81A1C1;
+        }
+        button:disabled {
+            background-color: #4C566A;
+            cursor: not-allowed;
+        }
+        .status {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 5px;
+            background-color: #434C5E;
+        }
+        .error {
+            color: #BF616A;
+            background-color: #3B4252;
+        }
+        .success {
+            color: #A3BE8C;
+            background-color: #3B4252;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Serveur Minecraft</h1>
+        <p>Clique sur le bouton pour démarrer le serveur</p>
+        
+        <button id="startBtn">Démarrer le serveur</button>
+        <button id="checkBtn">Vérifier le statut</button>
+        
+        <div id="status" class="status">
+            Le statut du serveur s'affichera ici
+        </div>
+    </div>
+
+    <script>
+        // Tes informations Aternos déjà intégrées
+        const USERNAME = "xonitutur2";
+        const PASSWORD = "Arthur10!";
+
+        const startBtn = document.getElementById('startBtn');
+        const checkBtn = document.getElementById('checkBtn');
+        const statusDiv = document.getElementById('status');
+
+        // Fonction pour démarrer le serveur
+        async function startServer() {
+            startBtn.disabled = true;
+            statusDiv.textContent = 'Connexion à Aternos...';
+            statusDiv.className = 'status';
+            
+            try {
+                // Ouvre Aternos dans un nouvel onglet
+                window.open('https://aternos.org/server/', '_blank');
+                statusDiv.textContent = 'Aternos ouvert dans un nouvel onglet. Connecte-toi et démarre le serveur.';
+                statusDiv.className = 'status success';
+            } catch (error) {
+                console.error('Erreur:', error);
+                statusDiv.textContent = 'Erreur lors de l\'ouverture d\'Aternos';
+                statusDiv.className = 'status error';
+            } finally {
+                startBtn.disabled = false;
+            }
+        }
+
+        // Fonction pour vérifier le statut du serveur
+        async function checkServerStatus() {
+            checkBtn.disabled = true;
+            statusDiv.textContent = 'Ouverture d\'Aternos pour vérifier le statut...';
+            statusDiv.className = 'status';
+            
+            try {
+                // Ouvre Aternos dans un nouvel onglet
+                window.open('https://aternos.org/server/', '_blank');
+                statusDiv.textContent = 'Aternos ouvert dans un nouvel onglet. Tu peux y vérifier le statut du serveur.';
+                statusDiv.className = 'status';
+            } catch (error) {
+                console.error('Erreur:', error);
+                statusDiv.textContent = 'Erreur lors de l\'ouverture d\'Aternos';
+                statusDiv.className = 'status error';
+            } finally {
+                checkBtn.disabled = false;
+            }
+        }
+
+        startBtn.addEventListener('click', startServer);
+        checkBtn.addEventListener('click', checkServerStatus);
+    </script>
+</body>
+</html>
